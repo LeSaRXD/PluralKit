@@ -5,6 +5,7 @@ create function message_context(account_id bigint, guild_id bigint, channel_id b
         system_id int,
         system_tag text,
         system_avatar text,
+        system_pronouns text,
 
         latch_timeout integer,
         case_sensitive_proxy_tags bool,
@@ -40,6 +41,7 @@ as $$
         systems.id                                     as system_id,
         systems.tag                                    as system_tag,
         systems.avatar_url                             as system_avatar,
+        systems.pronouns                             as system_pronouns,
 
         -- system_config table
         system_config.latch_timeout                    as latch_timeout,
@@ -99,6 +101,7 @@ create function proxy_members(account_id bigint, guild_id bigint)
         server_name text,
         display_name text,
         name text,
+        pronouns text,
 
         server_avatar text,
         webhook_avatar text,
@@ -121,6 +124,7 @@ as $$
         member_guild.display_name    as server_name,
         members.display_name         as display_name,
         members.name                 as name,
+        members.pronouns             as pronouns,
 
         -- Avatar info
         member_guild.avatar_url      as server_avatar,

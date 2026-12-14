@@ -23,6 +23,7 @@ public class ProxyMember
     public string? ServerName { get; }
     public string? DisplayName { get; }
     public string Name { get; } = "";
+    public string? Pronouns { get; }
 
     public string? ServerAvatar { get; }
     public string? WebhookAvatar { get; }
@@ -35,18 +36,20 @@ public class ProxyMember
     // If not set, this formatting will be applied to the proxy name
     public static string DefaultFormat = "{name} {tag}";
 
-    public static string FormatTag(string template, string? tag, string name) => StringUtils.SafeFormat(template, new[] {
+    public static string FormatTag(string template, string? tag, string name, string? pronouns) => StringUtils.SafeFormat(template, new[] {
             ("{tag}", tag ?? ""),
-            ("{name}", name)
+            ("{name}", name),
+            ("{pronouns}", pronouns ?? "")
         }).Trim();
 
     public string ProxyName(MessageContext ctx)
     {
         var memberName = ServerName ?? DisplayName ?? Name;
         var tag = ctx.SystemGuildTag ?? ctx.SystemTag;
+        var pronouns = Pronouns;
         if (!ctx.TagEnabled) tag = null;
 
-        return FormatTag(ctx.GuildNameFormat ?? ctx.NameFormat ?? DefaultFormat, tag, memberName);
+        return FormatTag(ctx.GuildNameFormat ?? ctx.NameFormat ?? DefaultFormat, tag, memberName, pronouns);
     }
 
     public string? ProxyAvatar(MessageContext ctx) => ServerAvatar ?? WebhookAvatar ?? Avatar ?? ctx.SystemGuildAvatar ?? ctx.SystemAvatar;
