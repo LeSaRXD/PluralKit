@@ -5,7 +5,6 @@ create function message_context(account_id bigint, guild_id bigint, channel_id b
         system_id int,
         system_tag text,
         system_avatar text,
-        system_pronouns text,
 
         latch_timeout integer,
         case_sensitive_proxy_tags bool,
@@ -41,7 +40,6 @@ as $$
         systems.id                                     as system_id,
         systems.tag                                    as system_tag,
         systems.avatar_url                             as system_avatar,
-        systems.pronouns                             as system_pronouns,
 
         -- system_config table
         system_config.latch_timeout                    as latch_timeout,
