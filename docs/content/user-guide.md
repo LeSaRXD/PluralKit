@@ -290,6 +290,8 @@ If you want to list a member's preferred pronouns, you can use the pronouns fiel
     pk;member "Craig Johnson" pronouns anything goes, really
     pk;member Skyler pronouns xe/xir or they/them
 
+Member pronouns can also be included in the custom name format using the `{pronouns}` placeholder. See [custom name format](#setting-a-custom-name-format) for more information.
+
 To remove a member's pronouns, use the command with no pronoun argument (e.g. `pk;member John pronouns`).
 
 ### Member birthdate 
