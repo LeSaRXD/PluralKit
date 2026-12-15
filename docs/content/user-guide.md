@@ -402,12 +402,12 @@ Now, both of the following will work without needing to add multiple versions of
 
 The default proxy username formatting is "{name} {tag}", but you can customize this value in config:
 
-    pk;config nameformat {tag} {name}
+    pk;config nameformat {tag} {name} ({pronouns})
     pk;config nameformat {name}@{tag}
 
 You can also do this on a per-server basis:
 
-    pk;config servernameformat {tag} {name}
+    pk;config servernameformat {tag} {name} ({pronouns})
     pk;config servernameformat {name}@{tag}
 
 ## Interacting with proxied messages
